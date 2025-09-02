@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ImmuniTrack - Child Vaccination Tracker for Kenyan Mothers</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/heroicons@2.0.16/24/outline/index.js" type="module"></script>
+    <script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                borderRadius: {
+                    lg: "var(--radius)",
+                    md: "calc(var(--radius) - 2px)",
+                    sm: "calc(var(--radius) - 4px)",
+                },
+                colors: {
+                    background: "var(--background)",
+                    foreground: "var(--foreground)",
+                    card: {
+                        DEFAULT: "var(--card)",
+                        foreground: "var(--card-foreground)",
+                    },
+                    primary: {
+                        DEFAULT: "var(--primary)",
+                        foreground: "var(--primary-foreground)",
+                    },
+                    secondary: {
+                        DEFAULT: "var(--secondary)",
+                        foreground: "var(--secondary-foreground)",
+                    },
+                    muted: {
+                        DEFAULT: "var(--muted)",
+                        foreground: "var(--muted-foreground)",
+                    },
+                    accent: {
+                        DEFAULT: "var(--accent)",
+                        foreground: "var(--accent-foreground)",
+                    },
+                    success: {
+                        DEFAULT: "var(--success)",
+                        foreground: "var(--success-foreground)",
+                    },
+                    border: "var(--border)",
+                    input: "var(--input)",
+                    ring: "var(--ring)",
+                },
+                fontFamily: {
+                    sans: ["Inter", "var(--font-sans)"],
+                }
+            },
+        }
+    };
+    </script>
+    <style>
+        :root {
+            --background: hsl(25 45% 95%);
+            --foreground: hsl(25 15% 25%);
+            --card: hsl(0 0% 100%);
+            --card-foreground: hsl(25 15% 25%);
+            --primary: hsl(12 75% 70%);
+            --primary-foreground: hsl(0 0% 100%);
+            --secondary: hsl(345 65% 80%);
+            --secondary-foreground: hsl(25 15% 25%);
+            --muted: hsl(25 25% 90%);
+            --muted-foreground: hsl(25 15% 45%);
+            --accent: hsl(345 65% 80%);
+            --accent-foreground: hsl(25 15% 25%);
+            --success: hsl(155 55% 75%);
+            --success-foreground: hsl(155 30% 25%);
+            --border: hsl(25 25% 85%);
+            --input: hsl(25 25% 85%);
+            --ring: hsl(12 75% 70%);
+            --radius: 0.75rem;
+        }
+        
+        * {
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--background);
+            color: var(--foreground);
+            line-height: 1.6;
+        }
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, hsl(12 75% 75%) 0%, hsl(345 65% 85%) 100%);
+        }
+        
+        .card-hover {
+            transition: all 0.2s ease-in-out;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .premium-badge {
+            background: linear-gradient(45deg, hsl(45 90% 70%), hsl(35 85% 65%));
+        }
+        
+        @media (max-width: 768px) {
+            .mobile-padding {
+                padding-left: 1rem;
+                padding-right: 1rem;
+            }
+        }
+    </style>
+</head>
+<body class="bg-background text-foreground">
+    <!-- Navigation -->
+    <!-- @COMPONENT: Navigation [responsive header with logo and auth buttons] -->
+    <nav class="bg-card border-b border-border sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-3">
+                    <div class="bg-primary rounded-lg p-2">
+                        <svg class="w-6 h-6 text-primary-foreground" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                        </svg>
+                    </div>
+                    <span class="text-xl font-bold text-foreground">ImmuniTrack</span>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-6">
+                    <a href="#features" class="text-muted-foreground hover:text-foreground transition-colors">Features</a>
+                    <a href="#community" class="text-muted-foreground hover:text-foreground transition-colors">Community</a>
+                    <a href="#pricing" class="text-muted-foreground hover:text-foreground transition-colors">Pricing</a>
+                </div>
+                
+                <div class="flex items-center space-x-3">
+                    <button class="text-muted-foreground hover:text-foreground transition-colors hidden md:block" data-event="click:showLogin">
+                        Login
+                    </button>
+                    <button class="bg-primary hover:bg-primary/90 text-primary-foreground px-4 py-2 rounded-lg font-medium transition-colors" data-event="click:showSignup">
+                        Get Started
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <!-- @END_COMPONENT: Navigation -->
+
+    <!-- Hero Section -->
+    <!-- @COMPONENT: Hero [main landing section with value proposition] -->
+    <section class="hero-gradient py-12 md:py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
+                <div class="text-center md:text-left">
+                    <h1 class="text-3xl md:text-5xl font-bold text-white mb-6 leading-tight">
+                        Never Miss Your Child's Vaccination Again
+                    </h1>
+                    <p class="text-lg md:text-xl text-white/90 mb-8 leading-relaxed">
+                        Digital vaccination tracking for Kenyan mothers. Join thousands of moms protecting their children with ImmuniTrack - built for the Kenyan vaccination schedule.
+                    </p>
+                    
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+                        <button class="bg-white text-primary hover:bg-gray-50 px-8 py-4 rounded-lg font-semibold text-lg shadow-lg transition-colors" data-event="click:startFree">
+                            Start Free Today
+                        </button>
+                        <button class="border-2 border-white text-white hover:bg-white hover:text-primary px-8 py-4 rounded-lg font-semibold text-lg transition-colors" data-event="click:learnMore">
+                            Learn More
+                        </button>
+                    </div>
+                    
+                    <div class="mt-6 flex items-center justify-center md:justify-start space-x-4 text-white/80">
+                        <div class="flex items-center space-x-1">
+                            <svg class="w-5 h-5 text-success" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                            </svg>
+                            <span>Free Community</span>
+                        </div>
+                        <div class="flex items-center space-x-1">
+                            <svg class="w-5 h-5 text-success" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                            </svg>
+                            <span>KEPI Schedule</span>
+                        </div>
+                        <div class="flex items-center space-x-1">
+                            <svg class="w-5 h-5 text-success" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                            </svg>
+                            <span>Premium KES 50</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="relative">
+                    <!-- Beautiful image of Kenyan mother with baby -->
+                    <!-- A loving Kenyan mother holding her smiling baby, both looking healthy and happy -->
+                    <img src="https://images.unsplash.com/photo-1566004100631-35d015d6a491?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=600" alt="Kenyan mother with baby" class="rounded-2xl shadow-2xl w-full h-auto" />
+                    
+                    <!-- Floating cards -->
+                    <div class="absolute -top-4 -left-4 bg-white rounded-lg p-4 shadow-lg max-w-xs hidden md:block">
+                        <div class="flex items-center space-x-3">
+                            <div class="bg-success rounded-full p-2">
+                                <svg class="w-4 h-4 text-success-foreground" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <p class="text-sm font-medium text-foreground">BCG Vaccine</p>
+                                <p class="text-xs text-muted-foreground">Completed ✓</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="absolute -bottom-4 -right-4 bg-white rounded-lg p-4 shadow-lg max-w-xs hidden md:block">
+                        <div class="flex items-center space-x-3">
+                            <div class="bg-secondary rounded-full p-2">
+                                <svg class="w-4 h-4 text-secondary-foreground" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <p class="text-sm font-medium text-foreground">Next: Measles</p>
+                                <p class="text-xs text-muted-foreground">Due in 3 days</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: Hero -->
+
+    <!-- Features Section -->
+    <!-- @COMPONENT: Features [showcase of free and premium features] -->
+    <section id="features" class="py-16 md:py-24 bg-card">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-foreground mb-4">
+                    Everything You Need to Keep Your Child Healthy
+                </h2>
+                <p class="text-lg text-muted-foreground max-w-2xl mx-auto">
+                    From free community support to premium automation, ImmuniTrack grows with your family's needs.
+                </p>
+            </div>
+            
+            <!-- Free Features -->
+            <div class="mb-16">
+                <div class="flex items-center justify-center mb-8">
+                    <span class="bg-success text-success-foreground px-4 py-2 rounded-full font-semibold">
+                        Always Free
+                    </span>
+                </div>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="bg-background rounded-xl p-6 card-hover border border-border">
+                        <div class="bg-success rounded-lg w-12 h-12 flex items-center justify-center mb-4">
+                            <svg class="w-6 h-6 text-success-foreground" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-semibold text-foreground mb-2">Mother Community</h3>
+                        <p class="text-muted-foreground">Connect with experienced mothers, ask questions, and share experiences.</p>
+                    </div>
+                    
+                    <div class="bg-background rounded-xl p-6 card-hover border border-border">
+                        <div class="bg-success rounded-lg w-12 h-12 flex items-center justify-center mb-4">
+                            <svg class="w-6 h-6 text-success-foreground" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197m3 4.197a4 4 0 11-4-4 4 4 0 014 4z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-semibold text-foreground mb-2">First Child Profile</h3>
+                        <p class="text-muted-foreground">Create and manage your first child's vaccination record completely free.</p>
+                    </div>
+                    
+                    <div class="bg-background rounded-xl p-6 card-hover border border-border">
+                        <div class="bg-success rounded-lg w-12 h-12 flex items-center justify-center mb-4">
+                            <svg class="w-6 h-6 text-success-foreground" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-semibold text-foreground mb-2">Manual Date Entry</h3>
+                        <p class="text-muted-foreground">Manually input vaccination dates and keep track of completed vaccines.</p>
+                    </div>
+                    
+                    <div class="bg-background rounded-xl p-6 card-hover border border-border">
+                        <div class="bg-success rounded-lg w-12 h-12 flex items-center justify-center mb-4">
+                            <svg class="w-6 h-6 text-success-foreground" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-semibold text-foreground mb-2">KEPI Schedule Access</h3>
+                        <p class="text-muted-foreground">View the complete Kenyan vaccination schedule with detailed information.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Premium Features -->
+            <div>
+                <div class="flex items-center justify-center mb-8">
+                    <span class="premium-badge text-white px-4 py-2 rounded-full font-semibold">
+                        Premium - Only KES 50
+                    </span>
+                </div>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="bg-background rounded-xl p-6 card-hover border border-primary/20 relative">
+                        <div class="absolute top-4 right-4">
+                            <span class="text-xs bg-primary text-primary-foreground px-2 py-1 rounded-full">Premium</span>
+                        </div>
+                        <div class="bg-primary rounded-lg w-12 h-12 flex items-center justify-center mb-4">
+                            <svg class="w-6 h-6 text-primary-foreground" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-5 5v-5zM12 3v4m0 4v4m0 4v4m6-16l-4 4-4-4m8 8l-4 4-4-4"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-semibold text-foreground mb-2">Smart Reminders</h3>
+                        <p class="text-muted-foreground">Get SMS and push notifications before every vaccination appointment.</p>
+                    </div>
+                    
+                    <div class="bg-background rounded-xl p-6 card-hover border border-primary/20 relative">
+                        <div class="absolute top-4 right-4">
+                            <span class="text-xs bg-primary text-primary-foreground px-2 py-1 rounded-full">Premium</span>
+                        </div>
+                        <div class="bg-primary rounded-lg w-12 h-12 flex items-center justify-center mb-4">
+                            <svg class="w-6 h-6 text-primary-foreground" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-semibold text-foreground mb-2">Multiple Children</h3>
+                        <p class="text-muted-foreground">Track vaccination schedules for all your children in one account.</p>
+                    </div>
+                    
+                    <div class="bg-background rounded-xl p-6 card-hover border border-primary/20 relative">
+                        <div class="absolute top-4 right-4">
+                            <span class="text-xs bg-primary text-primary-foreground px-2 py-1 rounded-full">Premium</span>
+                        </div>
+                        <div class="bg-primary rounded-lg w-12 h-12 flex items-center justify-center mb-4">
+                            <svg class="w-6 h-6 text-primary-foreground" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-semibold text-foreground mb-2">Auto Date Generation</h3>
+                        <p class="text-muted-foreground">Automatically calculate all future vaccination dates based on birth date.</p>
+                    </div>
+                    
+                    <div class="bg-background rounded-xl p-6 card-hover border border-primary/20 relative">
+                        <div class="absolute top-4 right-4">
+                            <span class="text-xs bg-primary text-primary-foreground px-2 py-1 rounded-full">Premium</span>
+                        </div>
+                        <div class="bg-primary rounded-lg w-12 h-12 flex items-center justify-center mb-4">
+                            <svg class="w-6 h-6 text-primary-foreground" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-semibold text-foreground mb-2">Advanced Analytics</h3>
+                        <p class="text-muted-foreground">Track vaccination completion rates and get insights on your child's health.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: Features -->
+
+    <!-- Community Preview Section -->
+    <!-- @COMPONENT: CommunityPreview [showcase of community features] -->
+    <section id="community" class="py-16 md:py-24 bg-background">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-foreground mb-4">
+                    Join Our Supportive Mother Community
+                </h2>
+                <p class="text-lg text-muted-foreground max-w-2xl mx-auto">
+                    Connect with thousands of Kenyan mothers sharing experiences, asking questions, and supporting each other.
+                </p>
+            </div>
+            
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <!-- Kenyan mothers in a community health setting discussing child care -->
+                    <img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=600" alt="Kenyan mothers in community discussion" class="rounded-2xl shadow-lg w-full h-auto" />
+                </div>
+                
+                <div class="space-y-6">
+                    <!-- Sample Community Posts -->
+                    <div class="bg-card rounded-xl p-6 border border-border">
+                        <div class="flex items-start space-x-4">
+                            <div class="bg-secondary rounded-full w-10 h-10 flex items-center justify-center">
+                                <span class="text-sm font-semibold text-secondary-foreground" data-mock="true">MK</span>
+                            </div>
+                            <div class="flex-1">
+                                <div class="flex items-center space-x-2 mb-2">
+                                    <span class="font-semibold text-foreground" data-mock="true">Mary Kamau</span>
+                                    <span class="text-xs text-muted-foreground" data-mock="true">2 hours ago</span>
+                                </div>
+                                <p class="text-foreground mb-3" data-mock="true">
+                                    "My baby is due for the Pentavalent vaccine next week. Any moms have experience with side effects? Should I be worried?"
+                                </p>
+                                <div class="flex items-center space-x-4 text-sm text-muted-foreground">
+                                    <button class="flex items-center space-x-1 hover:text-primary transition-colors">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                                        </svg>
+                                        <span data-mock="true">12</span>
+                                    </button>
+                                    <button class="flex items-center space-x-1 hover:text-primary transition-colors">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path>
+                                        </svg>
+                                        <span data-mock="true">5 replies</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-card rounded-xl p-6 border border-border">
+                        <div class="flex items-start space-x-4">
+                            <div class="bg-accent rounded-full w-10 h-10 flex items-center justify-center">
+                                <span class="text-sm font-semibold text-accent-foreground" data-mock="true">GW</span>
+                            </div>
+                            <div class="flex-1">
+                                <div class="flex items-center space-x-2 mb-2">
+                                    <span class="font-semibold text-foreground" data-mock="true">Grace Wanjiku</span>
+                                    <span class="text-xs bg-success text-success-foreground px-2 py-1 rounded-full" data-mock="true">Experienced Mom</span>
+                                    <span class="text-xs text-muted-foreground" data-mock="true">4 hours ago</span>
+                                </div>
+                                <p class="text-foreground mb-3" data-mock="true">
+                                    "Don't worry mama! Pentavalent is very safe. My three children all had it with minimal side effects - just slight fever. Give paracetamol if needed. 💝"
+                                </p>
+                                <div class="flex items-center space-x-4 text-sm text-muted-foreground">
+                                    <span class="text-success" data-mock="true">✓ Helpful Answer</span>
+                                    <span data-mock="true">8 mothers found this helpful</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center">
+                        <button class="bg-secondary hover:bg-secondary/90 text-secondary-foreground px-6 py-3 rounded-lg font-medium transition-colors" data-event="click:joinCommunity">
+                            Join Community - It's Free!
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: CommunityPreview -->
+
+    <!-- Vaccination Schedule Preview -->
+    <!-- @COMPONENT: SchedulePreview [show KEPI schedule interface] -->
+    <section class="py-16 md:py-24 bg-card">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-foreground mb-4">
+                    Complete Kenyan Vaccination Schedule (KEPI)
+                </h2>
+                <p class="text-lg text-muted-foreground max-w-2xl mx-auto">
+                    Built specifically for Kenya's Expanded Programme on Immunization. Never miss a vaccine again.
+                </p>
+            </div>
+            
+            <div class="max-w-4xl mx-auto">
+                <div class="bg-background rounded-2xl p-6 md:p-8 border border-border">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="text-xl font-semibold text-foreground" data-bind="child.name" data-mock="true">Baby Aisha's Schedule</h3>
+                        <span class="text-sm text-muted-foreground" data-bind="child.birthDate" data-mock="true">Born: March 15, 2024</span>
+                    </div>
+                    
+                    <!-- Vaccination Timeline -->
+                    <div class="space-y-4">
+                        <!-- @MAP: vaccinations.map(vaccine => ( -->
+                        <div class="flex items-center p-4 bg-card rounded-xl border border-border">
+                            <div class="flex-shrink-0 w-12 h-12 bg-success rounded-full flex items-center justify-center mr-4">
+                                <svg class="w-6 h-6 text-success-foreground" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                                </svg>
+                            </div>
+                            <div class="flex-1">
+                                <div class="flex items-center justify-between">
+                                    <h4 class="font-semibold text-foreground" data-mock="true">BCG Vaccine</h4>
+                                    <span class="text-sm bg-success text-success-foreground px-3 py-1 rounded-full" data-mock="true">Completed</span>
+                                </div>
+                                <p class="text-sm text-muted-foreground" data-mock="true">At birth - Protects against tuberculosis</p>
+                                <p class="text-sm text-muted-foreground" data-mock="true">Completed: March 16, 2024</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center p-4 bg-card rounded-xl border border-border">
+                            <div class="flex-shrink-0 w-12 h-12 bg-secondary rounded-full flex items-center justify-center mr-4">
+                                <svg class="w-6 h-6 text-secondary-foreground" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                            </div>
+                            <div class="flex-1">
+                                <div class="flex items-center justify-between">
+                                    <h4 class="font-semibold text-foreground" data-mock="true">OPV 1 + Pentavalent 1</h4>
+                                    <span class="text-sm bg-secondary text-secondary-foreground px-3 py-1 rounded-full" data-mock="true">Due Soon</span>
+                                </div>
+                                <p class="text-sm text-muted-foreground" data-mock="true">At 6 weeks - Protection against polio, diphtheria, whooping cough, tetanus, hepatitis B, Hib</p>
+                                <p class="text-sm text-primary font-medium" data-mock="true">Due: April 26, 2024 (3 days)</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center p-4 bg-card rounded-xl border border-border opacity-75">
+                            <div class="flex-shrink-0 w-12 h-12 bg-muted rounded-full flex items-center justify-center mr-4">
+                                <span class="text-sm font-semibold text-muted-foreground" data-mock="true">2</span>
+                            </div>
+                            <div class="flex-1">
+                                <div class="flex items-center justify-between">
+                                    <h4 class="font-semibold text-foreground" data-mock="true">OPV 2 + Pentavalent 2</h4>
+                                    <span class="text-sm bg-muted text-muted-foreground px-3 py-1 rounded-full" data-mock="true">Upcoming</span>
+                                </div>
+                                <p class="text-sm text-muted-foreground" data-mock="true">At 10 weeks - Second dose of routine vaccines</p>
+                                <p class="text-sm text-muted-foreground" data-mock="true">Scheduled: May 24, 2024</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center p-4 bg-card rounded-xl border border-border opacity-50">
+                            <div class="flex-shrink-0 w-12 h-12 bg-muted rounded-full flex items-center justify-center mr-4">
+                                <span class="text-sm font-semibold text-muted-foreground" data-mock="true">3</span>
+                            </div>
+                            <div class="flex-1">
+                                <div class="flex items-center justify-between">
+                                    <h4 class="font-semibold text-foreground" data-mock="true">Measles Vaccine</h4>
+                                    <span class="text-sm bg-muted text-muted-foreground px-3 py-1 rounded-full" data-mock="true">Future</span>
+                                </div>
+                                <p class="text-sm text-muted-foreground" data-mock="true">At 9 months - Protection against measles</p>
+                                <p class="text-sm text-muted-foreground" data-mock="true">Scheduled: December 15, 2024</p>
+                            </div>
+                        </div>
+                        <!-- @END_MAP )) -->
+                    </div>
+                    
+                    <div class="mt-6 p-4 bg-primary/10 rounded-xl border border-primary/20">
+                        <div class="flex items-start space-x-3">
+                            <svg class="w-5 h-5 text-primary mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                            <div>
+                                <h4 class="font-semibold text-primary mb-1">Upgrade to Premium for Smart Features</h4>
+                                <p class="text-sm text-primary/80 mb-3">Get automatic reminders, multiple children tracking, and auto-generated dates for just KES 50.</p>
+                                <button class="bg-primary hover:bg-primary/90 text-primary-foreground px-4 py-2 rounded-lg text-sm font-medium transition-colors" data-event="click:upgradeToPremium">
+                                    Upgrade Now - KES 50
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: SchedulePreview -->
+
+    <!-- Pricing Section -->
+    <!-- @COMPONENT: Pricing [clear free vs premium comparison] -->
+    <section id="pricing" class="py-16 md:py-24 bg-background">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-foreground mb-4">
+                    Simple, Affordable Pricing
+                </h2>
+                <p class="text-lg text-muted-foreground max-w-2xl mx-auto">
+                    Start for free, upgrade when you need automation. Much cheaper than replacing lost vaccination booklets.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                <!-- Free Plan -->
+                <div class="bg-card rounded-2xl p-8 border border-border card-hover">
+                    <div class="text-center mb-8">
+                        <h3 class="text-2xl font-bold text-foreground mb-2">Free Plan</h3>
+                        <div class="text-4xl font-bold text-foreground mb-2">KES 0</div>
+                        <p class="text-muted-foreground">Perfect for getting started</p>
+                    </div>
+                    
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center space-x-3">
+                            <svg class="w-5 h-5 text-success flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                            </svg>
+                            <span class="text-foreground">Access to mother community</span>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <svg class="w-5 h-5 text-success flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                            </svg>
+                            <span class="text-foreground">First child profile</span>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <svg class="w-5 h-5 text-success flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                            </svg>
+                            <span class="text-foreground">Manual date input</span>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <svg class="w-5 h-5 text-success flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                            </svg>
+                            <span class="text-foreground">View KEPI schedule</span>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <svg class="w-5 h-5 text-success flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                            </svg>
+                            <span class="text-foreground">Basic vaccination tracking</span>
+                        </li>
+                    </ul>
+                    
+                    <button class="w-full bg-secondary hover:bg-secondary/90 text-secondary-foreground py-3 px-6 rounded-lg font-semibold transition-colors" data-event="click:startFree">
+                        Start Free
+                    </button>
+                </div>
+                
+                <!-- Premium Plan -->
+                <div class="bg-card rounded-2xl p-8 border-2 border-primary card-hover relative">
+                    <div class="absolute -top-4 left-1/2 transform -translate-x-1/2">
+                        <span class="premium-badge text-white px-4 py-2 rounded-full text-sm font-semibold">
+                            Most Popular
+                        </span>
+                    </div>
+                    
+                    <div class="text-center mb-8 mt-4">
+                        <h3 class="text-2xl font-bold text-foreground mb-2">Premium Plan</h3>
+                        <div class="text-4xl font-bold text-primary mb-2">KES 50</div>
+                        <p class="text-muted-foreground">One-time payment, lifetime access</p>
+                    </div>
+                    
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center space-x-3">
+                            <svg class="w-5 h-5 text-success flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                            </svg>
+                            <span class="text-foreground">Everything in Free plan</span>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <svg class="w-5 h-5 text-primary flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                            </svg>
+                            <span class="text-foreground"><strong>SMS & Push notifications</strong></span>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <svg class="w-5 h-5 text-primary flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                            </svg>
+                            <span class="text-foreground"><strong>Multiple children tracking</strong></span>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <svg class="w-5 h-5 text-primary flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                            </svg>
+                            <span class="text-foreground"><strong>Auto date generation</strong></span>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <svg class="w-5 h-5 text-primary flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                            </svg>
+                            <span class="text-foreground">Smart reminders</span>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <svg class="w-5 h-5 text-primary flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                            </svg>
+                            <span class="text-foreground">Advanced analytics</span>
+                        </li>
+                    </ul>
+                    
+                    <button class="w-full bg-primary hover:bg-primary/90 text-primary-foreground py-3 px-6 rounded-lg font-semibold transition-colors" data-event="click:upgradePremium">
+                        Upgrade to Premium
+                    </button>
+                    
+                    <div class="mt-4 text-center">
+                        <p class="text-xs text-muted-foreground">💳 Secure payment via Paystack</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <div class="bg-card rounded-xl p-6 max-w-2xl mx-auto border border-border">
+                    <h4 class="font-semibold text-foreground mb-2">Why KES 50 is a Great Investment</h4>
+                    <p class="text-muted-foreground text-sm">
+                        Traditional vaccination booklets cost KES 30-50 to replace when lost. Our premium plan costs just KES 50 once and ensures you never lose your child's vaccination records again, plus automated reminders to prevent missed doses.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: Pricing -->
+
+    <!-- Testimonials Section -->
+    <!-- @COMPONENT: Testimonials [social proof from mothers] -->
+    <section class="py-16 md:py-24 bg-card">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-foreground mb-4">
+                    Trusted by Kenyan Mothers
+                </h2>
+                <p class="text-lg text-muted-foreground max-w-2xl mx-auto">
+                    See what mothers across Kenya are saying about ImmuniTrack.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-background rounded-xl p-6 border border-border">
+                    <div class="flex items-center mb-4">
+                        <div class="flex space-x-1">
+                            <!-- @MAP: Array(5).fill(0).map((_, i) => ( -->
+                            <svg class="w-4 h-4 text-primary" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+                            </svg>
+                            <!-- @END_MAP )) -->
+                        </div>
+                    </div>
+                    <p class="text-foreground mb-4" data-mock="true">
+                        "ImmuniTrack saved me when I lost my baby's vaccination booklet. The premium reminders ensure I never miss an appointment. Worth every shilling!"
+                    </p>
+                    <div class="flex items-center space-x-3">
+                        <!-- Happy Kenyan mother with baby at vaccination clinic -->
+                        <img src="https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=100&h=100" alt="Sarah Njeri" class="w-12 h-12 rounded-full object-cover" data-mock="true" />
+                        <div>
+                            <div class="font-semibold text-foreground" data-mock="true">Sarah Njeri</div>
+                            <div class="text-sm text-muted-foreground" data-mock="true">Mother of 2, Nairobi</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-background rounded-xl p-6 border border-border">
+                    <div class="flex items-center mb-4">
+                        <div class="flex space-x-1">
+                            <!-- @MAP: Array(5).fill(0).map((_, i) => ( -->
+                            <svg class="w-4 h-4 text-primary" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+                            </svg>
+                            <!-- @END_MAP )) -->
+                        </div>
+                    </div>
+                    <p class="text-foreground mb-4" data-mock="true">
+                        "As a first-time mom, the community feature has been invaluable. Getting advice from experienced mothers gives me so much confidence."
+                    </p>
+                    <div class="flex items-center space-x-3">
+                        <!-- Young Kenyan mother holding her first baby, looking confident -->
+                        <img src="https://images.unsplash.com/photo-1544717297-fa95b6ee9643?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=100&h=100" alt="Faith Wambui" class="w-12 h-12 rounded-full object-cover" data-mock="true" />
+                        <div>
+                            <div class="font-semibold text-foreground" data-mock="true">Faith Wambui</div>
+                            <div class="text-sm text-muted-foreground" data-mock="true">New Mom, Kisumu</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-background rounded-xl p-6 border border-border">
+                    <div class="flex items-center mb-4">
+                        <div class="flex space-x-1">
+                            <!-- @MAP: Array(5).fill(0).map((_, i) => ( -->
+                            <svg class="w-4 h-4 text-primary" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+                            </svg>
+                            <!-- @END_MAP )) -->
+                        </div>
+                    </div>
+                    <p class="text-foreground mb-4" data-mock="true">
+                        "Managing vaccination schedules for my three children was overwhelming. Now with ImmuniTrack premium, everything is automated. Life-changing!"
+                    </p>
+                    <div class="flex items-center space-x-3">
+                        <!-- Experienced Kenyan mother with multiple children, looking satisfied -->
+                        <img src="https://images.unsplash.com/photo-1551884170-09fb70a3a2ed?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=100&h=100" alt="Rose Akinyi" class="w-12 h-12 rounded-full object-cover" data-mock="true" />
+                        <div>
+                            <div class="font-semibold text-foreground" data-mock="true">Rose Akinyi</div>
+                            <div class="text-sm text-muted-foreground" data-mock="true">Mother of 3, Mombasa</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: Testimonials -->
+
+    <!-- CTA Section -->
+    <!-- @COMPONENT: CTA [final call to action] -->
+    <section class="py-16 md:py-24 hero-gradient">
+        <div class="max-w-4xl mx-auto text-center px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl md:text-4xl font-bold text-white mb-6">
+                Start Protecting Your Child Today
+            </h2>
+            <p class="text-lg md:text-xl text-white/90 mb-8 max-w-2xl mx-auto">
+                Join thousands of Kenyan mothers who trust ImmuniTrack to keep their children healthy and up-to-date with vaccinations.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row gap-4 justify-center mb-8">
+                <button class="bg-white text-primary hover:bg-gray-50 px-8 py-4 rounded-lg font-semibold text-lg shadow-lg transition-colors" data-event="click:getStarted">
+                    Get Started Free
+                </button>
+                <button class="border-2 border-white text-white hover:bg-white hover:text-primary px-8 py-4 rounded-lg font-semibold text-lg transition-colors" data-event="click:upgradeDirect">
+                    Upgrade to Premium - KES 50
+                </button>
+            </div>
+            
+            <div class="flex flex-wrap justify-center items-center gap-6 text-white/80 text-sm">
+                <div class="flex items-center space-x-2">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                    </svg>
+                    <span>No monthly fees</span>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                    </svg>
+                    <span>Secure payments</span>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                    </svg>
+                    <span>KEPI approved</span>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                    </svg>
+                    <span>Works on all devices</span>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: CTA -->
+
+    <!-- Footer -->
+    <!-- @COMPONENT: Footer [links and company info] -->
+    <footer class="bg-card border-t border-border py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="col-span-2">
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="bg-primary rounded-lg p-2">
+                            <svg class="w-6 h-6 text-primary-foreground" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                            </svg>
+                        </div>
+                        <span class="text-xl font-bold text-foreground">ImmuniTrack</span>
+                    </div>
+                    <p class="text-muted-foreground mb-4 max-w-md">
+                        Helping Kenyan mothers protect their children through better vaccination tracking and community support.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-muted-foreground hover:text-primary transition-colors" data-event="click:socialLink">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="text-muted-foreground hover:text-primary transition-colors" data-event="click:socialLink">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M22.46 6c-.77.35-1.6.58-2.46.69.88-.53 1.56-1.37 1.88-2.38-.83.5-1.75.85-2.72 1.05C18.37 4.5 17.26 4 16 4c-2.35 0-4.27 1.92-4.27 4.29 0 .34.04.67.11.98C8.28 9.09 5.11 7.38 3 4.79c-.37.63-.58 1.37-.58 2.15 0 1.49.75 2.81 1.91 3.56-.71 0-1.37-.2-1.95-.5v.03c0 2.08 1.48 3.82 3.44 4.21a4.22 4.22 0 0 1-1.93.07 4.28 4.28 0 0 0 4 2.98 8.521 8.521 0 0 1-5.33 1.84c-.34 0-.68-.02-1.02-.06C3.44 20.29 5.7 21 8.12 21 16 21 20.33 14.46 20.33 8.79c0-.19 0-.37-.01-.56.84-.6 1.56-1.36 2.14-2.23z"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="text-muted-foreground hover:text-primary transition-colors" data-event="click:socialLink">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.174-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.097.118.112.222.085.343-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.402.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.357-.629-2.748-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24.009 12.017 24.009c6.624 0 11.99-5.367 11.99-11.988C24.007 5.367 18.641.001 12.017.001z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold text-foreground mb-4">Features</h4>
+                    <ul class="space-y-2 text-muted-foreground">
+                        <li><a href="#" class="hover:text-primary transition-colors">Vaccination Tracking</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">KEPI Schedule</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">Community</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">Reminders</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold text-foreground mb-4">Support</h4>
+                    <ul class="space-y-2 text-muted-foreground">
+                        <li><a href="#" class="hover:text-primary transition-colors">Help Center</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">Contact Us</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">Privacy Policy</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-border mt-8 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-muted-foreground text-sm">
+                    © 2024 ImmuniTrack. Built for Kenyan mothers with ❤️
+                </p>
+                <div class="flex items-center space-x-4 mt-4 md:mt-0">
+                    <span class="text-sm text-muted-foreground">Secure payments by</span>
+                    <div class="bg-primary text-primary-foreground px-3 py-1 rounded text-sm font-semibold">
+                        Paystack
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- @END_COMPONENT: Footer -->
+
+    <script>
+        // TODO: Implement business logic, API calls, and state management
+        (function() {
+            // Mobile menu toggle
+            const mobileMenuButton = document.querySelector('[data-mobile-menu]');
+            if (mobileMenuButton) {
+                mobileMenuButton.addEventListener('click', function() {
+                    // TODO: Toggle mobile menu visibility
+                    console.log('Toggle mobile menu');
+                });
+            }
+
+            // Smooth scrolling for navigation links
+            document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+
+            // TODO: Event handlers for form submissions and user interactions
+            document.querySelectorAll('[data-event]').forEach(function(element) {
+                const eventInfo = element.getAttribute('data-event').split(':');
+                const eventType = eventInfo[0];
+                const handler = eventInfo[1];
+                
+                element.addEventListener(eventType, function() {
+                    console.log(`Handler: ${handler} triggered`);
+                    // TODO: Implement specific handlers for signup, login, payment, etc.
+                });
+            });
+        })();
+    </script>
+</body>
+</html>
