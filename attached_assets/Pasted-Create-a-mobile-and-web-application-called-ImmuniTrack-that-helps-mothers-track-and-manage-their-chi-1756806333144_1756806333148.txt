@@ -1,0 +1,29 @@
+Create a mobile and web application called ImmuniTrack that helps mothers track and manage their children’s vaccination schedules in Kenya.
+
+The app should include:
+
+User Accounts – allow mothers to create profiles and register multiple children.
+
+Kenyan Vaccination Schedule – auto-generate vaccine dates based on the Kenyan Ministry of Health Expanded Programme on Immunization (KEPI), including vaccines such as BCG, OPV, Pentavalent, Measles, etc.
+
+Reminders & Notifications – send timely alerts (SMS or push notifications) before hospital appointments to ensure no child misses a vaccine.
+
+Community Section – enable mothers, especially first-time moms, to ask questions and interact with experienced mothers on health, child care, and vaccination experiences.
+
+Payment Integration – use Paystack to handle a one-time access fee of 50 KES, which grants access to auto-generated vaccine schedules, reminders, and multiple child profiles. The backend should allow all origins (CORS enabled).
+
+Scalability – backend with Node.js + Express, database with MongoDB or PostgreSQL.
+
+Frontend – React for web and React Native for mobile, styled with warm pastel colors (peach/beige for background, soft pink or coral accents, mint green for health status). Homepage should feature images of mothers holding or playing with babies to reflect love and care.
+
+Deployment Ready – prepare both frontend and backend for deployment (e.g., Render, Railway, or Vercel), ensuring environment variables for Paystack are configured properly and CORS issues are handled between frontend and backend.
+
+Documentation – generate a README file with setup instructions, and prepare a short pitch presentation for the hackathon, highlighting:
+
+Problem: Tracking child immunizations using paper booklets leads to missed doses and lost records.
+
+Solution: A digital app that auto-generates schedules (based on Kenyan KEPI), sends reminders, and builds a supportive mother community.
+
+Business Model: Affordable one-time fee of 50 KES, cheaper and more reliable than the traditional booklet.
+
+The design should be clean, intuitive, and accessible for mothers with low tech experience.
