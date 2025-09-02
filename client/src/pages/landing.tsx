@@ -131,10 +131,10 @@ export default function Landing() {
             </div>
             <div className="lg:text-right">
               <img 
-                src="https://images.unsplash.com/photo-1559715541-5daf8a0296d0?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=600" 
-                alt="Happy mother holding baby" 
+                src="/src/../attached_assets/generated_images/Happy_African_baby_portrait_af0814d0.png" 
+                alt="Happy healthy baby" 
                 className="rounded-2xl shadow-2xl w-full max-w-md mx-auto lg:mx-0 object-cover"
-                data-testid="img-hero-mother"
+                data-testid="img-hero-baby"
               />
             </div>
           </div>
